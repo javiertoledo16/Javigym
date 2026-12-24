@@ -1,0 +1,372 @@
+:root {
+  --font-title: 'Press Start 2P', monospace;
+  --font-body: 'VT323', monospace;
+  --bg: #d8dcc8;
+  --paper: #f8f8f0;
+  --ink: #181818;
+  --army: #4b5d3b;
+  --red: #c83030;
+  --blue: #3078c8;
+  --gold: #d89820;
+  --green: #38b838;
+  --green-soft: #c8f0c8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 20px;
+  background: var(--bg);
+  color: var(--ink);
+  /* Sutil textura de cuadrícula retro */
+  background-image: linear-gradient(rgba(24, 24, 24, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(24, 24, 24, 0.04) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.font-pixel {
+  font-family: var(--font-title);
+}
+
+.app-container {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 16px 16px 80px;
+}
+
+/* Cajas estilo cuadro de diálogo Pokémon */
+.poke-box {
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  box-shadow: 4px 4px 0px var(--ink);
+  border-radius: 4px;
+  padding: 12px;
+  margin-bottom: 16px;
+  animation: slideUp 0.25s ease-out;
+}
+
+/* Botones táctiles */
+.poke-btn {
+  font-family: var(--font-title);
+  font-size: 10px;
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0px var(--ink);
+  background: #e8e8d8;
+  color: var(--ink);
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+}
+
+.poke-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--ink);
+}
+
+.poke-btn.primary {
+  background: var(--blue);
+  color: #fff;
+}
+
+.poke-btn.gold {
+  background: var(--gold);
+  color: #fff;
+}
+
+.poke-btn.danger {
+  background: var(--red);
+  color: #fff;
+}
+
+.poke-btn.done {
+  background: var(--green);
+  color: #fff;
+  animation: popBounce 0.3s ease;
+}
+
+/* Cabecera JAVIGYM */
+.header-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-frame {
+  width: 72px;
+  height: 72px;
+  border: 3px solid var(--ink);
+  background: #d0e8e0;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logo-machamp {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: floatLift 2.4s ease-in-out infinite;
+}
+
+.brand-title {
+  font-family: var(--font-title);
+  font-size: 16px;
+  color: var(--red);
+  margin: 0 0 4px;
+  text-shadow: 2px 2px 0px #18181822;
+}
+
+.slogan {
+  font-family: var(--font-title);
+  font-size: 8px;
+  color: var(--army);
+  margin: 0 0 6px;
+  line-height: 1.4;
+}
+
+.trainer-level {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* Barra de XP animada */
+.xp-track {
+  width: 100%;
+  height: 14px;
+  background: #c8c8b8;
+  border: 2px solid var(--ink);
+  margin-top: 6px;
+  overflow: hidden;
+}
+
+.xp-fill {
+  height: 100%;
+  background: repeating-linear-gradient(
+    -45deg,
+    #38b838,
+    #38b838 8px,
+    #52d852 8px,
+    #52d852 16px
+  );
+  background-size: 22px 22px;
+  transition: width 0.35s ease;
+  animation: stripeMove 1.2s linear infinite;
+}
+
+/* Tarjeta de comparación Pokémon */
+.scale-box {
+  background: #fff8d0;
+}
+
+.scale-label {
+  font-family: var(--font-title);
+  font-size: 9px;
+  color: #584818;
+  margin: 0 0 6px;
+}
+
+.scale-main {
+  font-size: 22px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scale-icon {
+  display: inline-block;
+  animation: pulseIcon 1.8s ease-in-out infinite;
+}
+
+.scale-desc {
+  margin: 4px 0 0;
+  font-size: 18px;
+  color: #484848;
+}
+
+/* Pestañas */
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.tabs .poke-btn {
+  flex: 1;
+  padding: 10px;
+}
+
+/* Ejercicios y series */
+.ex-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid var(--ink);
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.ex-title {
+  font-family: var(--font-title);
+  font-size: 11px;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.ex-count {
+  font-size: 18px;
+  color: #585858;
+}
+
+.set-grid {
+  display: grid;
+  grid-template-columns: 44px 1fr 1fr 56px;
+  gap: 8px;
+  align-items: center;
+  text-align: center;
+}
+
+.set-head {
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.set-row {
+  padding: 4px;
+  margin-bottom: 6px;
+  border: 2px solid transparent;
+  background: #f0f0e8;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.set-row.completed {
+  background: var(--green-soft);
+  border-color: #287828;
+  animation: flashDone 0.35s ease;
+}
+
+.retro-input {
+  width: 100%;
+  border: 2px solid var(--ink);
+  background: #fff;
+  font-family: var(--font-body);
+  font-size: 20px;
+  text-align: center;
+  padding: 3px 4px;
+}
+
+.add-ex-row {
+  display: flex;
+  gap: 8px;
+}
+
+.add-ex-row .retro-input {
+  text-align: left;
+  padding: 6px 8px;
+}
+
+/* Medallas */
+.badge-item {
+  padding: 10px;
+  border: 3px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  transition: transform 0.15s ease;
+}
+
+.badge-item.unlocked {
+  background: #d0f8d0;
+  animation: slideUp 0.25s ease;
+}
+
+.badge-item.locked {
+  background: #dcdcd0;
+  opacity: 0.65;
+}
+
+.badge-title {
+  font-family: var(--font-title);
+  font-size: 10px;
+  margin: 0 0 4px;
+}
+
+.badge-desc {
+  margin: 0;
+  font-size: 18px;
+}
+
+.badge-status {
+  font-family: var(--font-title);
+  font-size: 9px;
+}
+
+/* Definición de animaciones */
+@keyframes floatLift {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.03);
+  }
+}
+
+@keyframes stripeMove {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 22px 0;
+  }
+}
+
+@keyframes popBounce {
+  0% {
+    transform: scale(0.9);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes flashDone {
+  0% {
+    background: #ffffff;
+  }
+  100% {
+    background: var(--green-soft);
+  }
+}
+
+@keyframes pulseIcon {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
